@@ -1,0 +1,68 @@
+{
+  "name": "file-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Explorador de archivos con espacios de trabajo y accesos directos",
+  "author": "Workspace Files",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "dist-electron/electron/main.js",
+  "scripts": {
+    "icon": "node scripts/make-icon.mjs",
+    "prebuild": "node scripts/make-icon.mjs",
+    "build:electron": "tsc -p tsconfig.node.json",
+    "dev": "npm run build:electron && node scripts/dev.mjs",
+    "build": "npm run build:electron && tsc -p tsconfig.json && vite build",
+    "typecheck": "tsc -p tsconfig.node.json && tsc -p tsconfig.json",
+    "start": "electron .",
+    "smoke": "npm run build && node scripts/smoke.mjs",
+    "dist:win": "npm run build && electron-builder --win --x64"
+  },
+  "dependencies": {
+    "lucide-react": "0.546.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "electron": "33.4.11",
+    "electron-builder": "25.1.8",
+    "playwright-core": "1.58.2",
+    "typescript": "5.9.3",
+    "vite": "6.4.3"
+  },
+  "build": {
+    "appId": "com.fileworkspace.app",
+    "productName": "Workspace Files",
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "build/icon.ico",
+      "!**/*.map",
+      "!node_modules/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Workspace Files"
+    }
+  }
+}
